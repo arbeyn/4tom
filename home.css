@@ -1,0 +1,95 @@
+/* General Body Styling */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Header */
+.page-header {
+    background: #4a90e2;
+    color: white;
+    text-align: center;
+    padding: 15px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Album Grid for Images */
+.gallery {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    box-sizing: border-box;
+    justify-items: center; /* centers the images in each cell */
+    object-fit: cover;
+}
+
+/* Gallery Images */
+.gallery img {
+    width: 100%;
+    max-width: 250px; /* limit image width for uniformity */
+    height: 200px; /* fixed height for album look */
+    object-fit: cover; /* crop to fill space nicely */
+    border-radius: 10px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    transition: all ease-in-out 0.5;
+}
+
+/* Hover effect */
+.gallery img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+/* Logout Button at Bottom */
+.logout-container {
+    text-align: center;
+    margin: 20px 0;
+}
+
+.btn-logout {
+    background: #4a90e2;
+    color: white;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    transition: 0.3s ease;
+    display: inline-block;
+}
+
+.btn-logout:hover {
+    background: #357ab7;
+}
+
+/* Footer Full Width */
+footer {
+    background: #4a90e2;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    margin-top: auto;
+    width: 100%;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .gallery {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 10px;
+    }
+
+    .gallery img {
+        height: 150px;
+    }
+}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Memories</title>
+    <link rel="stylesheet" href="home.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="page-header">
+        My Memories
+    </header>
+
+    <!-- Image Gallery -->
+ <div class="gallery">
+        <img src="img1.jfif" >
+        <img src="img2.jfif" >
+        <img src="img4.jfif">
+        <img src="img5.jfif" >
+        <img src="img6.jfif" >
+        <img src="img7.jfif" >
+        <img src="img8.jfif" >
+        <img src="img9.jfif" >
+        <img src="img10.jfif" >
+        <img src="img11.jfif" >
+        <img src="img12.jfif">
+        <img src="img13.jfif" >
+        <img src="img14.jfif" >
+        <img src="img15.jfif">
+        <img src="img16.jfif">
+        <img src="img17.jfif" >
+        <img src="img18.jfif" >
+        <img src="img19.jfif" >
+        <img src="img20.jfif" >
+        <img src="img21.jfif" >
+        <img src="img22.jfif" >
+        <img src="img23.jfif" >
+    </div>
+
+    <!-- Logout Button -->
+    <div class="logout-container">
+        <a href="index.html" class="btn-logout">Logout</a>
+    </div>
+
+    <!-- Image Modal Popup -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImg">
+        <div id="caption"></div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        &copy; 2025 My Memories. All rights reserved.
+    </footer>
+
+    <!-- JavaScript for Modal -->
+    <script>
+        // Get modal elements
+        const modal = document.getElementById("imageModal");
+        const modalImg = document.getElementById("modalImg");
+        const captionText = document.getElementById("caption");
+        const closeBtn = document.querySelector(".close");
+
+        // Add click event for each image
+        document.querySelectorAll(".gallery-img").forEach(img => {
+            img.onclick = function() {
+                modal.style.display = "block";
+                modalImg.src = this.src;
+                captionText.innerHTML = this.alt;
+            }
+        });
+
+        // Close modal when clicking X
+        closeBtn.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Close modal when clicking outside image
+        modal.onclick = function(e) {
+            if (e.target === modal) {
+                modal.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
